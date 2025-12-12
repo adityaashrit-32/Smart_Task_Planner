@@ -1,103 +1,184 @@
-\documentclass[a4paper,10pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{enumitem}
-\usepackage{hyperref}
-\usepackage{titlesec}
+# Task Manager - AI-Powered Goal Planning
 
-\hypersetup{
-    colorlinks=true,
-    urlcolor=blue
+An intelligent task management application that uses Google's Gemini AI to break down your goals into actionable plans and manageable tasks.
+
+## Features
+
+- *AI-Powered Planning*: Describe your goal and get a detailed, structured plan
+- *Smart Task Breakdown*: Complex goals are automatically divided into manageable tasks
+- *Modern UI*: Clean, responsive interface built with React and Tailwind CSS
+- *Real-time Processing*: Instant plan generation using Google Gemini AI
+
+## Tech Stack
+
+### Frontend
+- *React* 19.2.0 - Modern JavaScript library for building user interfaces
+- *Tailwind CSS* 3.0.0 - Utility-first CSS framework
+- *React Icons* 5.5.0 - Popular icon library
+
+### Backend
+- *Node.js* with Express 5.1.0 - Fast, minimalist web framework
+- *Google Generative AI* 0.24.1 - Integration with Gemini AI
+- *CORS* 2.8.5 - Cross-origin resource sharing
+- *dotenv* 17.2.3 - Environment variable management
+
+## Prerequisites
+
+- Node.js (v16 or higher)
+- npm or yarn
+- Google Gemini API key
+
+## Installation
+
+### 1. Clone the repository
+bash
+git clone <repository-url>
+cd Task_Manager_Unthinkable
+
+
+### 2. Backend Setup
+bash
+cd backend
+npm install
+
+
+Create a .env file in the backend directory:
+env
+GEMINI_API_KEY=your_gemini_api_key_here
+PORT=5000
+
+
+### 3. Frontend Setup
+bash
+cd ../frontend
+npm install
+
+
+## Getting Your Gemini API Key
+
+1. Visit [Google AI Studio](https://makersuite.google.com/app/apikey)
+2. Sign in with your Google account
+3. Create a new API key
+4. Copy the key and add it to your .env file
+
+## Running the Application
+
+### Start the Backend Server
+bash
+cd backend
+npm start
+
+The backend will run on http://localhost:5000
+
+### Start the Frontend Development Server
+bash
+cd frontend
+npm start
+
+The frontend will run on http://localhost:3000
+
+## Usage
+
+1. *Open the application* in your browser at http://localhost:3000
+2. *Describe your goal* in the text area - be as detailed as possible
+3. *Click "Generate Plan"* to let AI create a structured plan
+4. *Review the generated tasks* and timeline
+
+### Example Goals
+- "Launch my new e-commerce store in 90 days"
+- "Learn Python programming and build a web application in 6 months"
+- "Organize a company retreat for 50 employees in 3 months"
+- "Write and publish a book about digital marketing in 1 year"
+
+## Project Structure
+
+
+Task_Manager_Unthinkable/
+├── backend/
+│   ├── server.js          # Express server and API routes
+│   ├── package.json       # Backend dependencies
+│   ├── .env.example       # Environment variables template
+│   └── .env              # Your environment variables (create this)
+├── frontend/
+│   ├── src/
+│   │   ├── App.js         # Main React component
+│   │   ├── GoalInputForm.jsx  # Goal input form component
+│   │   └── index.js       # React entry point
+│   ├── public/            # Static assets
+│   ├── package.json       # Frontend dependencies
+│   └── tailwind.config.js # Tailwind CSS configuration
+└── README.md             # This file
+
+
+## API Endpoints
+
+### POST /api/generate-plan
+Generates a structured plan from a goal description.
+
+*Request Body:*
+json
+{
+  "goal": "Your goal description here"
 }
 
-\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
-\titlespacing*{\section}{0pt}{2.5ex}{1.5ex} 
 
-\begin{document}
-
-%--------------------
-% Header
-%--------------------
-\begin{center}
-    {\LARGE \textbf{J Aditya Ashrit}}\\
-    \vspace{1mm}
-8293325403     \quad | \quad 
-    \href{mailto:adityaashrit6@gmail.com}{adityaashrit6@gmail.com} \quad | \quad
-    \href{https://github.com/adityaashrit-32}{GitHub } \quad | \quad
-    \href{https://www.linkedin.com/in/aditya-ashrit-jonnalagadda-354a5736a/}{LinkedIn}
-\end{center}
-
-%--------------------
-% Education
-%--------------------
-\section*{EDUCATION}
-
-\textbf{Vellore Institute of Technology, Andhra Pradesh} \hfill Andhra Pradesh, IN \\
-B.Tech in Computer Science and Engineering (AI \& ML) \hfill Sep 2022 – Jun 2026 \\
-
-\textbf{Narayana} \hfill Andra Pradesh, IN \\
-Class 12th – 88.3\% \hfill 2022 \\
-Class 10th – 89.8\% \hfill 2020
-
-%--------------------
-% PROJECTS
-%--------------------
-\section*{PROJECTS}
-\begin{itemize}[leftmargin=0em, itemsep=0.5ex] 
-    \item \textbf{Smart Task Planner} \hfill \href{https://github.com/adityaashrit-32}{GitHub}
-    \begin{itemize}[leftmargin=1.5em, topsep=0ex, itemsep=0pt, parsep=0pt]
-      \item Built an intelligent task management application that uses Google's Gemini AI to break down user goals into detailed, actionable plans and manageable tasks.
-\item Designed and implemented AI-powered planning features enabling users to describe any goal and instantly receive a structured, step-by-step execution plan.
-\item Developed an automated task breakdown engine that interprets complex user objectives and converts them into prioritized, manageable tasks.
-
- 
-    \end{itemize}
-    \textit{Technologies:React, Tailwind CSS, Node.js, Express, Google Gemini AI, React Icons, CORS, dotenv.
+*Response:*
+json
+{
+  "plan": "Generated plan with tasks and timeline"
 }
 
-    \item \textbf{Movie Ratings Data Analysis} \hfill \href{https://github.com/adityaashrit-32}{GitHub}
-    \begin{itemize}[leftmargin=1.5em, topsep=0ex, itemsep=0pt, parsep=0pt]
-        \item Performed exploratory data analysis (EDA) on a large IMDB dataset using NumPy and Pandas to uncover rating patterns and viewership trends.
-        \item Identified correlations between genres, release years, and audience ratings through data aggregation and manipulation.
-        \item Designed and presented clear visualizations using Matplotlib to effectively communicate key findings.
-    \end{itemize}
-    \textit{Technologies: Python, NumPy, Pandas, Matplotlib}
 
-    \item \textbf{Customer Churn Prediction (Mini ML Project)} \hfill \href{https://github.com/adityaashrit-32}{GitHub}
-    \begin{itemize}[leftmargin=1.5em, topsep=0ex, itemsep=0pt, parsep=0pt]
-        \item Engineered features and conducted EDA on a customer dataset to identify the key predictors of churn.
-        \item Implemented a logistic regression model using Scikit-learn to predict the likelihood of customer churn with a focus on model interpretation.
-        \item Evaluated model performance to understand the primary drivers of attrition.
-    \end{itemize}
-    \textit{Technologies: Python, Pandas, Scikit-learn, Matplotlib}
-\end{itemize}
+## Development
 
-%--------------------
-% SKILLS (ATS-Optimized for Data Analyst Role)
-%--------------------
-\section*{TECHNICAL SKILLS}
-\noindent 
-\textbf{Programming Languages:} Java, JavaScript, Python \\
-\textbf{Technologies/Frameworks:} Node.js, SQL, React.js, MongoDB, Express.js,  Tailwind, HTML5, CSS \\
-\textbf{Tools:} Git, GitHub \\
+### Frontend Development
+bash
+cd frontend
+npm run build    # Build for production
+npm test         # Run tests
 
-%--------------------
-% Certifications
-%--------------------
-\section*{AWARDS AND CERTIFICATIONS}
-\begin{itemize}[leftmargin=1.5em, itemsep=0pt, topsep=0pt, parsep=0pt]
-    \item Oracle Cloud Infrastructure 2025 Certified Generative AI Professional
-    \item Frontend  Development 
-\end{itemize}
 
-%--------------------
-% Leadership & Activities
-%--------------------
-\section*{LEADERSHIP \& EXTRACURRICULAR ACTIVITIES}
-\begin{itemize}[leftmargin=1.5em, itemsep=0pt, topsep=0pt, parsep=0pt]
-    \item \textbf{University BasketBall Team Captain  } 
-    \item \textbf{CSI } – Technical Team Lead
-    \item \textbf{Marathi Association} – Team Lead
-   
-\end{itemize}
+### Backend Development
+bash
+cd backend
+npm run dev      # Run with nodemon (if configured)
 
-\end{document}
+
+## Environment Variables
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| GEMINI_API_KEY | Your Google Gemini API key | Yes |
+| PORT | Backend server port (default: 5000) | No |
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (git checkout -b feature/amazing-feature)
+3. Commit your changes (git commit -m 'Add some amazing feature')
+4. Push to the branch (git push origin feature/amazing-feature)
+5. Open a Pull Request
+
+## Troubleshooting
+
+### Common Issues
+
+*Backend not starting:*
+- Ensure you have a valid Gemini API key in your .env file
+- Check that port 5000 is not already in use
+
+*Frontend not connecting to backend:*
+- Verify the backend is running on port 5000
+- Check for CORS issues in browser console
+
+*API key errors:*
+- Ensure your Gemini API key is valid and has proper permissions
+- Check API quotas and limits
+
+## License
+
+This project is licensed under the ISC License.
+
+## Support
+
+For support, please open an issue in the repository or contact the development team. readme daal de iss me
